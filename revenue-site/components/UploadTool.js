@@ -55,25 +55,42 @@ export default function UploadTool() {
     }
   }, [applyData]);
 
-  const loadSample = useCallback(async () => {
+  const loadSample = useCallback(() => {
     setError(null);
     setFileName("sample-data (built-in)");
-    try {
-      const res = await fetch("/sample-revenue.csv");
-      const text = await res.text();
-      const XLSX = await import("xlsx");
-      const wb = XLSX.read(text, { type: "string" });
-      const sheet = wb.Sheets[wb.SheetNames[0]];
-      const headers = String(sheet["!ref"])
-        ? XLSX.utils.sheet_to_json(sheet, { header: 1 })[0].map((c) => String(c ?? ""))
-        : [];
-      const rows = XLSX.utils.sheet_to_json(sheet, { defval: "", raw: false });
-      applyData({ headers, rows });
-    } catch (err) {
-      setError("Could not load sample data. " + (err.message || ""));
-    }
+    const headers = ["Invoice", "Customer", "Posting Date", "Description", "Amount"];
+    const dataRows = [
+      ["INV-1001", "Acme Corp", "2026-01-05", "Monthly retainer", "$5,250.00"],
+      ["INV-1002", "Globex", "2026-02-14", "Project Billing", "$3,400.00"],
+      ["INV-1003", "Acme Corp", "2026-02-02", "Monthly retainer", "$9,100.00"],
+      ["INV-1004", "Initech", "2026-02-11", "Consulting", "$2,750.00"],
+      ["INV-1005", "Umbrella", "2026-03-21", "Quarterly retainer", "$12,500.00"],
+      ["INV-1006", "Acme Corp", "2026-03-03", "Monthly retainer", "$6,800.00"],
+      ["INV-1007", "Globex", "2026-04-18", "Project Billing", "$4,200.00"],
+      ["INV-1008", "Initech", "2026-04-29", "Maintenance", "$1,950.00"],
+      ["INV-1009", "Acme Corp", "2026-05-06", "Monthly retainer", "$7,300.00"],
+      ["INV-1010", "Umbrella", "2026-05-15", "Onboarding", "$11,000.00"],
+      ["INV-1011", "Globex", "2026-06-01", "Monthly retainer", "$5,600.00"],
+      ["INV-1012", "Acme Corp", "2026-06-16", "Project Billing", "$8,450.00"],
+      ["INV-1013", "Initech", "2026-07-27", "Support", "$2,300.00"],
+      ["INV-1014", "Acme Corp", "2026-08-04", "Monthly retainer", "$6,900.00"],
+      ["INV-1015", "Umbrella", "2026-09-19", "Quarterly retainer", "$13,750.00"],
+      ["INV-1016", "Globex", "2026-09-07", "Consulting", "$3,800.00"],
+      ["INV-1017", "Acme Corp", "2026-10-14", "Monthly retainer", "$7,100.00"],
+      ["INV-1018", "Initech", "2026-10-03", "Project Billing", "$5,250.00"],
+      ["INV-1019", "Globex", "2026-10-20", "Maintenance", "$2,100.00"],
+      ["INV-1020", "Acme Corp", "2026-11-01", "Monthly retainer", "$8,000.00"],
+      ["INV-1021", "Umbrella", "2026-11-12", "Onboarding", "$10,400.00"],
+      ["INV-1022", "Initech", "2026-12-05", "Consulting", "$4,600.00"],
+      ["INV-1023", "Acme Corp", "2026-12-21", "Monthly retainer", "$6,500.00"],
+    ];
+    const rows = dataRows.map((cells) => {
+      const o = {};
+      headers.forEach((h, i) => (o[h] = cells[i]));
+      return o;
+    });
+    applyData({ headers, rows });
   }, [applyData]);
-
   const clearAll = useCallback(() => {
     setFileName(null);
     setRows([]);
