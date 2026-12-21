@@ -394,3 +394,31 @@ h2 { color: #134e4a; }
   right: 20px;
   z-index: 100;
 }
+/* Footer boxes fix */
+.footer {
+  display: flex !important;
+  justify-content: space-between !important;
+  align-items: center !important;
+  flex-wrap: wrap !important;
+  gap: 12px !important;
+  max-width: 1080px;
+  margin: 0 auto;
+  padding: 24px !important;
+  overflow: visible !important;
+}
+.footer > span {
+  background: #ffffff;
+  border: 1px solid #e7e0d8;
+  border-radius: 999px;
+  padding: 10px 20px;
+  font-size: 0.9rem;
+  white-space: nowrap;
+  box-shadow: 0 1px 3px rgba(15, 23, 42, 0.06);
+}
+.footer .credential-line {
+  color: #0f766e;
+}
+.footer .badge-dark {
+  padding: 10px 20px;
+  font-size: 0.88rem;
+}
