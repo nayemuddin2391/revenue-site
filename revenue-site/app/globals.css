@@ -213,3 +213,31 @@ table.data th { color: #64748b; font-size: 0.78rem; text-transform: uppercase; l
   font-weight: 600;
   padding: 0 !important;
 }
+/* Navbar like Maruf: white bar, name left, tabs right */
+.nav {
+  display: flex !important;
+  align-items: center;
+  justify-content: space-between !important;
+  background: #ffffff !important;
+  border-bottom: 1px solid #e2e8f0;
+  padding: 18px 32px !important;
+}
+.brand {
+  color: #0f172a !important;
+  background: none !important;
+  font-weight: 700;
+  font-size: 1rem;
+  margin: 0 !important;
+}
+.nav-links {
+  display: flex !important;
+  gap: 32px !important;
+  margin: 0 !important;
+}
+.nav-links a {
+  color: #475569 !important;
+  background: none !important;
+  font-weight: 500;
+  font-size: 0.95rem;
+}
+.nav-links a:hover { color: #0f766e !important; }
