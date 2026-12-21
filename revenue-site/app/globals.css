@@ -328,3 +328,19 @@ h2 { color: #134e4a; }
   font-weight: 600;
   box-shadow: 0 2px 6px rgba(15, 23, 42, 0.3);
 }
+/* Navbar fix */
+.nav {
+  display: flex !important;
+  justify-content: flex-start !important;
+  gap: 0 !important;
+}
+.nav .nav-links {
+  display: flex !important;
+  gap: 24px !important;
+  margin-left: 32px !important;
+}
+.nav-links a {
+  color: #ffffff !important;
+  font-weight: 600 !important;
+  padding: 6px 4px;
+}
