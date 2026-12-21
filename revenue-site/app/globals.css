@@ -433,3 +433,11 @@ h2 { color: #134e4a; }
   margin: 0 !important;
   background: #f1f5f9;
 }
+/* Smaller footer text */
+.footer > span {
+  font-size: 0.82rem !important;
+  color: #64748b;
+}
+.footer .credential-line {
+  font-size: 0.82rem !important;
+}
