@@ -3,26 +3,29 @@
 import Link from "next/link";
 
 const ME = {
-  location: "Chittagong, Bangladesh",
-  name: "Mohammed Nayem uddin",
+  location: "Chattogram, Bangladesh",
+  name: "Mohammed Nayem",
   photo: "/bio-photo.jpg",
-  title: "Professional Accountant, CMA (In Progress), ICMAB — MBA & BBA (Accounting)",
+  title: "Accounts & Finance Professional · Costing & Budgeting · 7+ Years",
+  degree: "MBA & BBA (Accounting), University of Chittagong · CMA (ICMAB, Intermediate Level)",
   bio: [
-    "I'm an accounting and finance professional who spends most of my time on the unglamorous parts of the books: accounts payable, bank and ledger reconciliations, VAT returns and month-end close. I'm a certified Xero Advisor and QuickBooks ProAdvisor, and I hold a business degree with a focus on accounting.",
-    "Lately I've been putting AI tools to work on the repetitive parts of bookkeeping — cleaning transaction data, matching records and building small utilities like the monthly revenue tool on this site — so the numbers get done faster and with fewer manual slips.",
+    "Accounts and finance professional with 7+ years of progressive experience in manufacturing — spanning product costing, budgeting, variance analysis, financial reporting and statutory compliance (VAT, AIT, TDS, VDS). Currently working with clients in the United States through Eagle Rock CFO, managing the full accounts payable cycle, bank and vendor reconciliations, and financial statement analysis in QuickBooks Online.",
+    "Previously served as Assistant Manager – Accounts at Mamiya-OP (Bangladesh) Ltd., where I prepared annual budgets from sales forecasts, analysed actual-vs-budget variances, and supported month-end and year-end closing. My earlier roles at Kabir Steels and Epyllion Group built deep hands-on grounding in bank reconciliation, L/C operations, fund management and post-costing.",
+    "I'm comfortable across Oracle E-Business Suite, SAP-FICO and Oracle NetSuite — including building software automation in NetSuite to make routine accounting faster and more reliable. I also put AI tools such as Claude to work on day-to-day accounting tasks: drafting reports, troubleshooting Excel formulas, and cleaning transaction data — always verified against source records. That combination of costing expertise and automation is what powers the revenue tool on this site.",
   ],
   skills: [
     "🟢 QuickBooks Online",
     "🔵 Xero",
     "🔴 Oracle NetSuite",
     "🟡 SAP FICO",
-    "📊 Excel",
-    "Reconciliations",
-    "VAT",
-    "Month-end close",
+    "🟠 Oracle EBS",
+    "📊 Excel (Advanced)",
     "Costing & Budgeting",
-    "Oracle EBS",
-    "AI-assisted automation",
+    "Variance Analysis",
+    "VAT · AIT · TDS · VDS",
+    "Month/Year-end Close",
+    "Bank Reconciliation",
+    "AI-assisted Accounting & Finance",
   ],
 };
 
@@ -40,18 +43,20 @@ export default function Home() {
       <main className="wrap">
         <section className="card hero-card">
           <div className="hero">
-            <img className="avatar" src={ME.photo} alt={`Photo of ${ME.name}`} />
-            <div>
+            <div className="hero-text">
               <p className="location">{ME.location}</p>
               <h1>{ME.name}</h1>
               <p className="subtitle">{ME.title}</p>
             </div>
+            <img className="avatar" src={ME.photo} alt={`Photo of ${ME.name}`} />
           </div>
+
           <div className="bio">
             {ME.bio.map((p, i) => (
               <p key={i}>{p}</p>
             ))}
           </div>
+
           <Link href="/revenue" className="btn">
             Try the revenue tool →
           </Link>
@@ -68,11 +73,20 @@ export default function Home() {
       </main>
 
       <footer className="footer">
-        <span>© 2026 {ME.name} · {ME.location}</span>
-        <span className="credential-line">MBA &amp; BBA (Accounting)</span>
-        <span className="footer-badges">
+        <div className="footer-left">
+          <span className="footer-copy">© 2026 {ME.name} · {ME.location}</span>
+          <span className="credential-line">{ME.degree}</span>
+        </div>
+        <div className="footer-right">
+          <div className="logos-row">
+            <span className="logo-badge" style={{ background: "#2CA01C" }}>Q</span>
+            <span className="logo-badge" style={{ background: "#13B5EA" }}>X</span>
+            <span className="logo-badge" style={{ background: "#C74634" }}>O</span>
+            <span className="logo-badge" style={{ background: "#0A6ED1" }}>S</span>
+            <span className="logo-badge" style={{ background: "#107C41" }}>E</span>
+          </div>
           <span className="badge-dark">⚡ Built with AI · Powered by Vercel</span>
-        </span>
+        </div>
       </footer>
     </>
   );
