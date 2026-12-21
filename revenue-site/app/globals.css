@@ -483,3 +483,10 @@ h2 { color: #134e4a; }
   border-radius: 999px !important;
   box-shadow: none !important;
 }
+/* Photo LEFT, text RIGHT */
+.hero {
+  flex-direction: row-reverse;
+}
+@media (max-width: 640px) {
+  .hero { flex-direction: column; text-align: center; }
+}
