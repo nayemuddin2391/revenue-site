@@ -9,11 +9,15 @@ import {
   toDate,
 } from "@/lib/parseXlsx";
 import RevenueChart from "./RevenueChart";
+
 const ACCEPT = ".xlsx,.xls,.csv,.ods";
 
 export default function UploadTool() {
   const inputRef = useRef(null);
   const [fileName, setFileName] = useState(null);
+  const [sheetNames, setSheetNames] = useState([]);
+  const [sheets, setSheets] = useState({});
+  const [currentSheet, setCurrentSheet] = useState("");
   const [headers, setHeaders] = useState([]);
   const [rows, setRows] = useState([]);
   const [dateCol, setDateCol] = useState("");
@@ -30,30 +34,34 @@ export default function UploadTool() {
     setError(null);
   }, []);
 
-  const handleFile = useCallback(async (file) => {
-    setError(null);
-    setFileName(null);
-    setRows([]);
-    setHeaders([]);
-    try {
-      const parsed = await readWorkbook(file);
-      if (!parsed.headers.length) {
-        setError("No columns found in the first sheet. Is it empty?");
-        return;
+  const handleFile = useCallback(
+    async (file) => {
+      setError(null);
+      setFileName(null);
+      setRows([]);
+      setHeaders([]);
+      try {
+        const { sheets } = await readWorkbook(file);
+        if (!sheets.length) {
+          setError("The file has no sheets.");
+          return;
+        }
+        const map = {};
+        sheets.forEach((s) => (map[s.name] = s));
+        setSheets(map);
+        setSheetNames(sheets.map((s) => s.name));
+        setCurrentSheet(sheets[0].name);
+        setFileName(file.name);
+        applyData(sheets[0]);
+      } catch (err) {
+        setError(
+          "Could not read that file. Make sure it is an .xlsx, .xls, .csv or .ods spreadsheet.\n" +
+            (err.message || "")
+        );
       }
-      if (!parsed.rows.length) {
-        setError("No data rows found in the first sheet.");
-        return;
-      }
-      setFileName(file.name);
-      applyData(parsed);
-    } catch (err) {
-      setError(
-        "Could not read that file. Make sure it is an .xlsx, .xls, .csv or .ods spreadsheet.\n" +
-          (err.message || "")
-      );
-    }
-  }, [applyData]);
+    },
+    [applyData]
+  );
 
   const loadSample = useCallback(() => {
     setError(null);
@@ -89,10 +97,26 @@ export default function UploadTool() {
       headers.forEach((h, i) => (o[h] = cells[i]));
       return o;
     });
+    setSheets({ Sample: { name: "Sample", headers, rows } });
+    setSheetNames(["Sample"]);
+    setCurrentSheet("Sample");
     applyData({ headers, rows });
   }, [applyData]);
+
+  const changeSheet = useCallback(
+    (name) => {
+      setCurrentSheet(name);
+      const s = sheets[name];
+      if (s) applyData(s);
+    },
+    [sheets, applyData]
+  );
+
   const clearAll = useCallback(() => {
     setFileName(null);
+    setSheetNames([]);
+    setSheets({});
+    setCurrentSheet("");
     setRows([]);
     setHeaders([]);
     setDateCol("");
@@ -174,44 +198,56 @@ export default function UploadTool() {
             Clear
           </button>
         )}
-        {rows.length > 0 && (
-          <p className="hint" style={{ alignSelf: "center" }}>
-            Columns auto-detected below — adjust if needed.
-          </p>
-        )}
       </div>
 
       {rows.length > 0 && (
-        <div className="label-controls">
-          <div className="control">
-            <label htmlFor="dateCol">Date column</label>
-            <select
-              id="dateCol"
-              value={dateCol}
-              onChange={(e) => setDateCol(e.target.value)}
-            >
-              <option value="">(none)</option>
-              {headers.map((h) => (
-                <option key={h} value={h}>
-                  {h || "(blank)"}
-                </option>
-              ))}
-            </select>
-          </div>
-          <div className="control">
-            <label htmlFor="amountCol">Revenue / amount column</label>
-            <select
-              id="amountCol"
-              value={amountCol}
-              onChange={(e) => setAmountCol(e.target.value)}
-            >
-              <option value="">(none)</option>
-              {headers.map((h) => (
-                <option key={h} value={h}>
-                  {h || "(blank)"}
-                </option>
-              ))}
-            </select>
+        <div className="card" style={{ padding: "24px 28px" }}>
+          <h2>Columns</h2>
+          <div className="label-controls">
+            <div className="control">
+              <label htmlFor="sheetSel">Sheet</label>
+              <select
+                id="sheetSel"
+                value={currentSheet}
+                onChange={(e) => changeSheet(e.target.value)}
+              >
+                {sheetNames.map((n) => (
+                  <option key={n} value={n}>
+                    {n}
+                  </option>
+                ))}
+              </select>
+            </div>
+            <div className="control">
+              <label htmlFor="dateCol">Date column</label>
+              <select
+                id="dateCol"
+                value={dateCol}
+                onChange={(e) => setDateCol(e.target.value)}
+              >
+                <option value="">(none)</option>
+                {headers.map((h) => (
+                  <option key={h} value={h}>
+                    {h || "(blank)"}
+                  </option>
+                ))}
+              </select>
+            </div>
+            <div className="control">
+              <label htmlFor="amountCol">Revenue column</label>
+              <select
+                id="amountCol"
+                value={amountCol}
+                onChange={(e) => setAmountCol(e.target.value)}
+              >
+                <option value="">(none)</option>
+                {headers.map((h) => (
+                  <option key={h} value={h}>
+                    {h || "(blank)"}
+                  </option>
+                ))}
+              </select>
+            </div>
           </div>
         </div>
       )}
