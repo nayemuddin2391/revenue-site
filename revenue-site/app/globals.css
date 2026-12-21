@@ -370,3 +370,8 @@ h2 { color: #134e4a; }
   border: none !important;
   box-shadow: 0 6px 18px rgba(15, 23, 42, 0.12);
 }
+/* Justified text */
+.bio p {
+  text-align: justify;
+  text-justify: inter-word;
+}
