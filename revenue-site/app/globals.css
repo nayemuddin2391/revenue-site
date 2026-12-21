@@ -234,3 +234,26 @@ table.data th { color: #64748b; font-size: 0.78rem; text-transform: uppercase; l
   .nav { padding: 14px 16px; }
   .brand { margin-right: 16px; }
 }
+/* ===== TEAL THEME RESTORED (Maruf layout, our colors) ===== */
+body { background: #f8fafc; color: #1e293b; }
+
+.nav { background: #0f766e; border-bottom: none; }
+.brand { color: #ffffff !important; }
+.nav-links a { color: #ffffff !important; }
+
+.location { color: #0f766e !important; }
+.subtitle { font-style: italic !important; }
+.bio p { color: #334155 !important; }
+
+.btn { background: #0f766e !important; border-radius: 10px !important; }
+.btn:hover { background: #115e59 !important; }
+
+a { color: #0f766e !important; }
+
+.chip {
+  background: #f0fdfa !important;
+  border: 1px solid #99f6e4 !important;
+  color: #115e59 !important;
+}
+
+.footer { background: #f8fafc !important; border-top: 1px solid #e2e8f0 !important; }
