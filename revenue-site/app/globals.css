@@ -375,3 +375,15 @@ h2 { color: #134e4a; }
   text-align: justify;
   text-justify: inter-word;
 }
+/* Italic credentials + styled chips */
+.subtitle {
+  font-style: italic;
+  font-size: 1.05rem;
+}
+.credential-line {
+  font-style: italic;
+  font-weight: 600;
+}
+.chip {
+  font-weight: 500;
+}
