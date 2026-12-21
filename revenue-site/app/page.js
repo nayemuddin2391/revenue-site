@@ -3,52 +3,45 @@
 import Link from "next/link";
 
 const ME = {
-  name: "Your Name",
+  location: "Chittagong, Bangladesh",
+  name: "Mohammed Nayem uddin",
   photo: "/bio-photo.jpg",
-  subtitle: "Accountant - Automator - Coffee-powered",
+  title: "Professional Bookkeeper · Business Graduate · QuickBooks & Xero Advisor",
   bio: [
-    "This is placeholder biography text. Replace the paragraphs below with your real story - who you are, what you do, and why clients should care.",
-    "Example: I help small businesses turn messy spreadsheets and ugly ERP exports into clean, automated workflows that save days of manual labor each month.",
-    "Push your edits to GitHub and Vercel will rebuild the site automatically in under a minute.",
+    "I'm an accounting and finance professional who spends most of my time on the unglamorous parts of the books: accounts payable, bank and ledger reconciliations, VAT returns and month-end close. I'm a certified Xero Advisor and QuickBooks ProAdvisor, and I hold a business degree with a focus on accounting.",
+    "Lately I've been putting AI tools to work on the repetitive parts of bookkeeping — cleaning transaction data, matching records and building small utilities like the monthly revenue tool on this site — so the numbers get done faster and with fewer manual slips.",
   ],
-  links: [{ label: "Revenue tool", href: "/revenue" }],
 };
 
 export default function Home() {
   return (
     <>
       <nav className="nav">
-        <Link href="/">Home</Link>
-        <Link href="/revenue">Revenue tool</Link>
+        <span className="brand">{ME.name}</span>
+        <span className="nav-links">
+          <Link href="/">Home</Link>
+          <Link href="/revenue">Revenue tool</Link>
+        </span>
       </nav>
 
       <main className="wrap">
-        <header className="hero">
-          {/* eslint-disable-next-line @next/next/no-img-element */}
-          <img
-            className="avatar"
-            src={ME.photo}
-            alt={`Photo of ${ME.name}`}
-          />
-          <div>
-            <h1>{ME.name}</h1>
-            <p className="subtitle">{ME.subtitle}</p>
-            <p>
-              {ME.links.map((l) => (
-                <Link key={l.href} href={l.href}>
-                  {l.label}{" "}
-                </Link>
-              ))}
-            </p>
+        <section className="card hero-card">
+          <div className="hero">
+            <img className="avatar" src={ME.photo} alt={`Photo of ${ME.name}`} />
+            <div>
+              <p className="location">{ME.location}</p>
+              <h1>{ME.name}</h1>
+              <p className="subtitle">{ME.title}</p>
+            </div>
           </div>
-        </header>
-
-        <section className="card">
-          {ME.bio.map((p, i) => (
-            <p key={i} className="bio">
-              {p}
-            </p>
-          ))}
+          <div className="bio">
+            {ME.bio.map((p, i) => (
+              <p key={i}>{p}</p>
+            ))}
+          </div>
+          <Link href="/revenue" className="btn">
+            Try the revenue tool →
+          </Link>
         </section>
       </main>
     </>
