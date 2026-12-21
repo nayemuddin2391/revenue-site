@@ -441,3 +441,45 @@ h2 { color: #134e4a; }
 .footer .credential-line {
   font-size: 0.82rem !important;
 }
+/* ===== FINAL FOOTER (overrides everything) ===== */
+.footer {
+  max-width: 100% !important;
+  width: 100% !important;
+  margin: 0 !important;
+  padding: 26px 28px !important;
+  display: flex !important;
+  justify-content: space-between !important;
+  align-items: center !important;
+  gap: 16px !important;
+  background: #f1f5f9 !important;
+  border-top: 1px solid #e2e8f0 !important;
+}
+/* সব স্প্যান: কোনো বক্স-পিল-শ্যাডো নেই, শুধু পরিষ্কার লেখা */
+.footer > span,
+.footer > span span {
+  background: none !important;
+  border: none !important;
+  box-shadow: none !important;
+  border-radius: 0 !important;
+  padding: 0 !important;
+  color: #64748b !important;
+  font-size: 0.85rem !important;
+  font-weight: 400 !important;
+}
+.footer .credential-line {
+  font-style: italic !important;
+  color: #475569 !important;
+}
+/* ব্যাজ: ছোট ও সংযত, বাড়তি সাদা বৃত্ত নেই */
+.footer-badges {
+  position: static !important;
+  display: flex !important;
+}
+.badge-dark {
+  background: #0f172a !important;
+  color: #ffffff !important;
+  font-size: 0.72rem !important;
+  padding: 6px 14px !important;
+  border-radius: 999px !important;
+  box-shadow: none !important;
+}
