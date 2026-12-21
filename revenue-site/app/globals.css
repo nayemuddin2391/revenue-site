@@ -422,3 +422,14 @@ h2 { color: #134e4a; }
   padding: 10px 20px;
   font-size: 0.88rem;
 }
+/* Footer full-width, text at edges */
+.footer {
+  max-width: 100% !important;
+  width: 100% !important;
+  display: flex !important;
+  justify-content: space-between !important;
+  align-items: center !important;
+  padding: 28px 28px !important;
+  margin: 0 !important;
+  background: #f1f5f9;
+}
