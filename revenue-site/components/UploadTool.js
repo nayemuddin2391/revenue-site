@@ -8,7 +8,6 @@ import {
   fmtMoney,
   toDate,
 } from "@/lib/parseXlsx";
-import RevenueChart from "./RevenueChart";
 
 const ACCEPT = ".xlsx,.xls,.csv,.ods";
 
@@ -19,9 +18,17 @@ export default function UploadTool() {
   const [rows, setRows] = useState([]);
   const [dateCol, setDateCol] = useState("");
   const [amountCol, setAmountCol] = useState("");
-  const [autoDetected, setAutoDetected] = useState(false);
   const [dragging, setDragging] = useState(false);
   const [error, setError] = useState(null);
+
+  const applyData = useCallback(({ headers, rows }) => {
+    const { dateCol, amountCol } = detectColumns({ headers, rows });
+    setHeaders(headers);
+    setRows(rows);
+    setDateCol(dateCol || "");
+    setAmountCol(amountCol || "");
+    setError(null);
+  }, []);
 
   const handleFile = useCallback(async (file) => {
     setError(null);
@@ -29,28 +36,51 @@ export default function UploadTool() {
     setRows([]);
     setHeaders([]);
     try {
-      const { headers, rows } = await readWorkbook(file);
-      if (!headers.length) {
+      const parsed = await readWorkbook(file);
+      if (!parsed.headers.length) {
         setError("No columns found in the first sheet. Is it empty?");
         return;
       }
-      if (!rows.length) {
+      if (!parsed.rows.length) {
         setError("No data rows found in the first sheet.");
         return;
       }
-      const { dateCol, amountCol } = detectColumns({ headers, rows });
-      setHeaders(headers);
-      setRows(rows);
-      setDateCol(dateCol || "");
-      setAmountCol(amountCol || "");
-      setAutoDetected(Boolean(dateCol && amountCol));
       setFileName(file.name);
+      applyData(parsed);
     } catch (err) {
       setError(
         "Could not read that file. Make sure it is an .xlsx, .xls, .csv or .ods spreadsheet.\n" +
           (err.message || "")
       );
     }
+  }, [applyData]);
+
+  const loadSample = useCallback(async () => {
+    setError(null);
+    setFileName("sample-data (built-in)");
+    try {
+      const res = await fetch("/sample-revenue.csv");
+      const text = await res.text();
+      const XLSX = await import("xlsx");
+      const wb = XLSX.read(text, { type: "string" });
+      const sheet = wb.Sheets[wb.SheetNames[0]];
+      const headers = String(sheet["!ref"])
+        ? XLSX.utils.sheet_to_json(sheet, { header: 1 })[0].map((c) => String(c ?? ""))
+        : [];
+      const rows = XLSX.utils.sheet_to_json(sheet, { defval: "", raw: false });
+      applyData({ headers, rows });
+    } catch (err) {
+      setError("Could not load sample data. " + (err.message || ""));
+    }
+  }, [applyData]);
+
+  const clearAll = useCallback(() => {
+    setFileName(null);
+    setRows([]);
+    setHeaders([]);
+    setDateCol("");
+    setAmountCol("");
+    setError(null);
   }, []);
 
   const onDrop = useCallback(
@@ -73,10 +103,9 @@ export default function UploadTool() {
   }, [rows, dateCol, amountCol]);
 
   const total = useMemo(() => data.reduce((s, d) => s + d.revenue, 0), [data]);
-
   const rowCount = useMemo(
     () => rows.filter((r) => toDate(r[dateCol])).length,
-    [rows, dateCol, amountCol]
+    [rows, dateCol]
   );
 
   return (
@@ -115,12 +144,25 @@ export default function UploadTool() {
         />
       </div>
 
-      {autoDetected && (
-        <p className="hint">
-          The columns below were auto-detected. If they look wrong, pick the
-          correct ones from the dropdowns — the chart updates instantly.
-        </p>
-      )}
+      <div className="label-controls">
+        <button className="btn" onClick={loadSample}>
+          Try sample data
+        </button>
+        {fileName && (
+          <button
+            className="btn"
+            onClick={clearAll}
+            style={{ background: "#e2e8f0", color: "#1e293b" }}
+          >
+            Clear
+          </button>
+        )}
+        {rows.length > 0 && (
+          <p className="hint" style={{ alignSelf: "center" }}>
+            Columns auto-detected below — adjust if needed.
+          </p>
+        )}
+      </div>
 
       {rows.length > 0 && (
         <div className="label-controls">
@@ -180,7 +222,7 @@ export default function UploadTool() {
             <RevenueChart data={data} />
           </div>
 
-          <h2>Monthly table</h2>
+          <h2>Revenue by month</h2>
           <table className="data">
             <thead>
               <tr>
