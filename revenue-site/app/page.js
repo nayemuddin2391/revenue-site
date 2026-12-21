@@ -11,7 +11,7 @@ const ME = {
     "I'm an accounting and finance professional who spends most of my time on the unglamorous parts of the books: accounts payable, bank and ledger reconciliations, VAT returns and month-end close. I'm a certified Xero Advisor and QuickBooks ProAdvisor, and I hold a business degree with a focus on accounting.",
     "Lately I've been putting AI tools to work on the repetitive parts of bookkeeping — cleaning transaction data, matching records and building small utilities like the monthly revenue tool on this site — so the numbers get done faster and with fewer manual slips.",
   ],
-  skills: ["Xero", "QuickBooks Online", "Reconciliations", "VAT", "Month-end close", "Excel", "AI-assisted automation"],
+  skills: ["Xero", "QuickBooks Online", "Bank Reconciliations", "VAT & TAX", "Month-end close", "Advanced Excel", "AI-assisted automation", "Costing & Budgeting", "Oracle NetSuite", "SAP S/4 HANA", "Oracle EBS"],
 };
 
 export default function Home() {
