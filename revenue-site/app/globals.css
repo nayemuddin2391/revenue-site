@@ -387,3 +387,10 @@ h2 { color: #134e4a; }
 .chip {
   font-weight: 500;
 }
+/* Floating badge bottom-right */
+.footer-badges {
+  position: fixed;
+  bottom: 20px;
+  right: 20px;
+  z-index: 100;
+}
