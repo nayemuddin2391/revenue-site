@@ -11,6 +11,7 @@ const ME = {
     "I'm an accounting and finance professional who spends most of my time on the unglamorous parts of the books: accounts payable, bank and ledger reconciliations, VAT returns and month-end close. I'm a certified Xero Advisor and QuickBooks ProAdvisor, and I hold a business degree with a focus on accounting.",
     "Lately I've been putting AI tools to work on the repetitive parts of bookkeeping — cleaning transaction data, matching records and building small utilities like the monthly revenue tool on this site — so the numbers get done faster and with fewer manual slips.",
   ],
+  skills: ["Xero", "QuickBooks Online", "Reconciliations", "VAT", "Month-end close", "Excel", "AI-assisted automation"],
 };
 
 export default function Home() {
@@ -43,7 +44,21 @@ export default function Home() {
             Try the revenue tool →
           </Link>
         </section>
+
+        <section className="card skills-card">
+          <h2>Skills &amp; tools</h2>
+          <div className="chips">
+            {ME.skills.map((s) => (
+              <span key={s} className="chip">{s}</span>
+            ))}
+          </div>
+        </section>
       </main>
+
+      <footer className="footer">
+        <span>© 2026 {ME.name} · {ME.location}</span>
+        <span>Xero Advisor · QuickBooks ProAdvisor</span>
+      </footer>
     </>
   );
 }
