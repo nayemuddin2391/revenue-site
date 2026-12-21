@@ -167,3 +167,26 @@ table.data th { color: #64748b; font-size: 0.78rem; text-transform: uppercase; l
   .nav { padding: 14px 16px; }
   .brand { margin-right: 16px; }
 }
+/* Navbar exact match */
+.nav {
+  display: flex;
+  align-items: center;
+  justify-content: flex-start;
+  background: #0f766e;
+  padding: 16px 24px;
+}
+.brand {
+  color: #ffffff;
+  font-weight: 700;
+  font-size: 1.05rem;
+}
+.nav-links {
+  display: flex;
+  gap: 28px;
+  margin-left: 48px;
+}
+.nav-links a {
+  color: #ffffff;
+  font-weight: 600;
+  font-size: 1rem;
+}
