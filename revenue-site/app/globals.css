@@ -283,3 +283,36 @@ body {
 h2 { color: #111827; }
 .footer { background: transparent; color: #6b7280; border-top: 1px solid #e5e7eb; }
 .location { color: #2563eb; }
+/* Warm & professional theme */
+body {
+  background: #faf6f0;
+  color: #1e293b;
+}
+.nav {
+  background: #0f766e;
+  border-bottom: none;
+}
+.nav .brand { color: #ffffff; }
+.nav-links a { color: #ccfbf1; }
+.card {
+  background: #ffffff;
+  border: 1px solid #e7e0d8;
+  border-radius: 16px;
+  box-shadow: 0 4px 14px rgba(15, 118, 110, 0.10);
+}
+h1 { color: #134e4a; }
+h2 { color: #134e4a; }
+.subtitle { color: #475569; }
+.bio p { color: #334155; }
+.location { color: #0f766e; font-weight: 700; }
+.chip {
+  background: #f0fdfa;
+  border: 1px solid #99f6e4;
+  color: #115e59;
+}
+.btn {
+  background: #0f766e;
+  color: #ffffff;
+}
+.btn:hover { background: #115e59; }
+.footer { color: #64748b; border-top: 1px solid #e7e0d8; }
