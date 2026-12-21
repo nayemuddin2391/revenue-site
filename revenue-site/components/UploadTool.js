@@ -223,9 +223,16 @@ export default function UploadTool() {
               <select
                 id="dateCol"
                 value={dateCol}
-                onChange={(e) => setDateCol(e.target.value)}
+                onChange={(e) => {
+                  if (e.target.value === "auto") {
+                    const d = detectColumns({ headers, rows });
+                    setDateCol(d.dateCol || "");
+                  } else {
+                    setDateCol(e.target.value);
+                  }
+                }}
               >
-                <option value="">(none)</option>
+                <option value="auto">Auto-detect</option>
                 {headers.map((h) => (
                   <option key={h} value={h}>
                     {h || "(blank)"}
@@ -238,9 +245,16 @@ export default function UploadTool() {
               <select
                 id="amountCol"
                 value={amountCol}
-                onChange={(e) => setAmountCol(e.target.value)}
+                onChange={(e) => {
+                  if (e.target.value === "auto") {
+                    const d = detectColumns({ headers, rows });
+                    setAmountCol(d.amountCol || "");
+                  } else {
+                    setAmountCol(e.target.value);
+                  }
+                }}
               >
-                <option value="">(none)</option>
+                <option value="auto">Auto-detect</option>
                 {headers.map((h) => (
                   <option key={h} value={h}>
                     {h || "(blank)"}
