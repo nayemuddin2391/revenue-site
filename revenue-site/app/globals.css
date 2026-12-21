@@ -344,3 +344,19 @@ h2 { color: #134e4a; }
   font-weight: 600 !important;
   padding: 6px 4px;
 }
+/* Photo RIGHT, text LEFT */
+.hero {
+  display: flex !important;
+  flex-direction: row-reverse !important;
+  align-items: center !important;
+  gap: 36px !important;
+  flex-wrap: nowrap !important;
+}
+.hero .avatar {
+  width: 210px !important;
+  height: 210px !important;
+  flex-shrink: 0;
+}
+@media (max-width: 640px) {
+  .hero { flex-direction: column !important; text-align: center; }
+}
