@@ -490,3 +490,26 @@ h2 { color: #134e4a; }
 @media (max-width: 640px) {
   .hero { flex-direction: column; text-align: center; }
 }
+/* Footer polish: clean copyright + uniform logos */
+.footer-copy {
+  background: transparent !important;
+  padding: 0 !important;
+  color: #64748b !important;
+  font-size: 0.85rem !important;
+}
+.logos-row img,
+.footer .logos-row img {
+  height: 26px !important;
+  width: auto !important;
+  object-fit: contain !important;
+  margin: 0 6px !important;
+  vertical-align: middle;
+}
+.logos-row {
+  display: flex !important;
+  align-items: center !important;
+  gap: 14px !important;
+}
+.footer {
+  align-items: center !important;
+}
