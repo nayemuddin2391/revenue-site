@@ -8,7 +8,7 @@ import {
   fmtMoney,
   toDate,
 } from "@/lib/parseXlsx";
-
+import RevenueChart from "./RevenueChart";
 const ACCEPT = ".xlsx,.xls,.csv,.ods";
 
 export default function UploadTool() {
