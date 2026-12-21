@@ -1,50 +1,28 @@
-/* =====================================================
-   FINAL STYLESHEET — organized in 8 sections
-   Sections: Base | Nav | Main | Hero | Skills |
-             Footer | Revenue Tool | Mobile
-===================================================== */
+/* FINAL — one clean stylesheet. Teal colors, Maruf layout. */
 
-/* ---------- 1. BASE ---------- */
 * { box-sizing: border-box; }
 html, body { margin: 0; padding: 0; }
-
 body {
   font-family: system-ui, -apple-system, "Segoe UI", Roboto, Arial, sans-serif;
   background: #f8fafc;
   color: #1e293b;
   line-height: 1.7;
 }
-
 a { color: #0f766e; text-decoration: none; }
 
-/* ---------- 2. NAVBAR ---------- */
+/* NAV — teal bar */
 .nav {
   display: flex;
   align-items: center;
   background: #0f766e;
   padding: 18px 28px;
 }
-.brand {
-  color: #ffffff;
-  font-weight: 700;
-  font-size: 1.05rem;
-  margin-right: 36px;
-}
-.nav-links {
-  display: flex;
-  gap: 24px;
-}
-.nav-links a {
-  color: #ffffff;
-  font-weight: 600;
-}
+.brand { color: #ffffff; font-weight: 700; font-size: 1.05rem; margin-right: 36px; }
+.nav-links { display: flex; gap: 24px; }
+.nav-links a { color: #ffffff; font-weight: 600; }
 
-/* ---------- 3. MAIN + CARD ---------- */
-.wrap {
-  max-width: 1080px;
-  margin: 0 auto;
-  padding: 40px 24px 60px;
-}
+/* MAIN */
+.wrap { max-width: 1080px; margin: 0 auto; padding: 40px 24px 60px; }
 .card {
   background: #ffffff;
   border: 1px solid #e2e8f0;
@@ -52,20 +30,16 @@ a { color: #0f766e; text-decoration: none; }
   padding: 40px;
   box-shadow: 0 1px 4px rgba(15, 23, 42, 0.07);
 }
-h2 {
-  margin: 0 0 16px;
-  font-size: 1.35rem;
-  color: #0f172a;
-}
+h2 { margin: 0 0 16px; font-size: 1.35rem; color: #0f172a; }
 
-/* ---------- 4. HERO (photo left, text right) ---------- */
+/* HERO — photo left (square), text right */
 .hero {
   display: flex;
   align-items: center;
   gap: 40px;
 }
 .hero .avatar {
-  order: -1; /* photo first = left side */
+  order: -1;
   width: 220px;
   height: 220px;
   border-radius: 20px;
@@ -75,92 +49,60 @@ h2 {
   flex-shrink: 0;
 }
 .hero-text { flex: 1; }
-
-.location {
-  color: #0f766e;
-  font-weight: 700;
-  margin: 0 0 4px;
-}
-h1 {
-  margin: 0 0 8px;
-  font-size: 2.6rem;
-  letter-spacing: -0.02em;
-  color: #0f172a;
-}
-.subtitle {
-  font-style: italic;
-  color: #475569;
-  font-size: 1.05rem;
-  margin: 0;
-}
-
+.location { color: #0f766e; font-weight: 700; margin: 0 0 4px; }
+h1 { margin: 0 0 8px; font-size: 2.6rem; letter-spacing: -0.02em; color: #0f172a; }
+.subtitle { font-style: italic; color: #475569; font-size: 1.05rem; margin: 0; }
 .bio { max-width: 68ch; margin-top: 24px; }
-.bio p {
-  color: #334155;
-  text-align: justify;
-}
+.bio p { color: #334155; text-align: justify; }
 
+/* BUTTON — teal */
 .btn {
   display: inline-block;
   margin-top: 24px;
   padding: 12px 22px;
   border-radius: 10px;
   background: #0f766e;
-  color: #ffffff !important;
+  color: #ffffff;
   font-weight: 600;
   border: none;
   cursor: pointer;
 }
 .btn:hover { background: #115e59; }
 
-/* ---------- 5. SKILLS ---------- */
+/* SKILLS — teal-tinted chips */
 .skills-card { margin-top: 24px; }
-.chips {
-  display: flex;
-  flex-wrap: wrap;
-  gap: 12px;
-}
+.chips { display: flex; flex-wrap: wrap; gap: 12px; }
 .chip {
   display: inline-block;
   padding: 10px 22px;
   border-radius: 999px;
-  border: 1px solid #e2e8f0;
-  background: #ffffff;
-  color: #374151;
+  border: 1px solid #99f6e4;
+  background: #f0fdfa;
+  color: #115e59;
   font-size: 0.95rem;
   font-weight: 500;
 }
 
-/* ---------- 6. FOOTER ---------- */
+/* FOOTER — clean, full width */
 .footer {
   width: 100%;
-  max-width: 100%;
   display: flex;
   justify-content: space-between;
   align-items: center;
   flex-wrap: wrap;
   gap: 16px;
   padding: 26px 28px;
-  background: #f1f5f9;
+  background: #f8fafc;
   border-top: 1px solid #e2e8f0;
 }
-.footer-copy {
-  background: transparent;
-  padding: 0;
-  color: #64748b;
-  font-size: 0.85rem;
-}
+.footer span { background: none; padding: 0; color: #64748b; font-size: 0.85rem; }
 .footer .logos-row {
   display: flex;
   align-items: center;
   gap: 16px;
   flex-wrap: wrap;
 }
-.footer .logos-row img {
-  height: 26px;
-  width: auto;
-  object-fit: contain;
-}
+.footer .logos-row img { height: 26px; width: auto; object-fit: contain; }
 .badge-dark {
   display: inline-block;
   padding: 7px 16px;
@@ -171,7 +113,7 @@ h1 {
   font-weight: 600;
 }
 
-/* ---------- 7. REVENUE TOOL ---------- */
+/* REVENUE TOOL */
 .dropzone {
   border: 2px dashed #cbd5e1;
   border-radius: 12px;
@@ -183,7 +125,6 @@ h1 {
 .dropzone:hover, .dropzone.dragging { border-color: #0f766e; }
 .dropzone .big { font-size: 1.15rem; font-weight: 600; color: #0f172a; }
 .hint { font-size: 0.85rem; color: #64748b; margin-top: 12px; }
-
 .label-controls { display: flex; gap: 20px; flex-wrap: wrap; margin: 18px 0 8px; }
 .control { display: flex; flex-direction: column; gap: 6px; font-size: 0.85rem; color: #64748b; }
 .control select {
@@ -195,11 +136,9 @@ h1 {
   font-size: 0.92rem;
   min-width: 220px;
 }
-
 .stats { display: flex; gap: 24px; flex-wrap: wrap; margin: 12px 0 4px; }
 .stat .value { font-size: 1.5rem; font-weight: 700; color: #059669; }
 .stat .name { font-size: 0.8rem; color: #64748b; text-transform: uppercase; letter-spacing: 0.04em; }
-
 .chart-box {
   margin-top: 24px;
   background: #f8fafc;
@@ -207,11 +146,9 @@ h1 {
   border-radius: 12px;
   padding: 20px 12px 8px;
 }
-
 table.data { width: 100%; border-collapse: collapse; margin-top: 16px; font-size: 0.9rem; }
 table.data th, table.data td { text-align: left; padding: 8px 10px; border-bottom: 1px solid #e2e8f0; }
 table.data th { color: #64748b; font-size: 0.78rem; text-transform: uppercase; letter-spacing: 0.03em; }
-
 .error {
   margin-top: 16px;
   padding: 12px 14px;
@@ -222,38 +159,11 @@ table.data th { color: #64748b; font-size: 0.78rem; text-transform: uppercase; l
   white-space: pre-wrap;
 }
 
-/* ---------- 8. MOBILE ---------- */
+/* MOBILE */
 @media (max-width: 640px) {
-  .hero {
-    flex-direction: column;
-    text-align: center;
-  }
-  .hero .avatar { order: -1; }
+  .hero { flex-direction: column; text-align: center; }
   h1 { font-size: 2rem; }
   .card { padding: 24px; }
   .nav { padding: 14px 16px; }
   .brand { margin-right: 16px; }
 }
-/* ===== TEAL THEME RESTORED (Maruf layout, our colors) ===== */
-body { background: #f8fafc; color: #1e293b; }
-
-.nav { background: #0f766e; border-bottom: none; }
-.brand { color: #ffffff !important; }
-.nav-links a { color: #ffffff !important; }
-
-.location { color: #0f766e !important; }
-.subtitle { font-style: italic !important; }
-.bio p { color: #334155 !important; }
-
-.btn { background: #0f766e !important; border-radius: 10px !important; }
-.btn:hover { background: #115e59 !important; }
-
-a { color: #0f766e !important; }
-
-.chip {
-  background: #f0fdfa !important;
-  border: 1px solid #99f6e4 !important;
-  color: #115e59 !important;
-}
-
-.footer { background: #f8fafc !important; border-top: 1px solid #e2e8f0 !important; }
