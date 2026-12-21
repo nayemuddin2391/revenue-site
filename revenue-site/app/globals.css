@@ -360,3 +360,13 @@ h2 { color: #134e4a; }
 @media (max-width: 640px) {
   .hero { flex-direction: column !important; text-align: center; }
 }
+/* Square photo with rounded corners */
+.hero .avatar,
+.avatar {
+  border-radius: 20px !important;
+  width: 220px !important;
+  height: 220px !important;
+  object-fit: cover !important;
+  border: none !important;
+  box-shadow: 0 6px 18px rgba(15, 23, 42, 0.12);
+}
