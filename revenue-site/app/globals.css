@@ -260,3 +260,26 @@ table.data th {
   font-size: 0.9rem;
   border-top: 1px solid #e5e7eb;
 }
+/* Light theme override */
+body {
+  background: #f5f7fb;
+  color: #111827;
+}
+.nav { background: #ffffff; border-bottom: 1px solid #e5e7eb; }
+.nav .brand { color: #111827; }
+.nav-links a { color: #374151; }
+.card {
+  background: #ffffff;
+  border: 1px solid #e5e7eb;
+  border-radius: 16px;
+  box-shadow: 0 1px 3px rgba(0, 0, 0, 0.05);
+}
+.skills-card { background: #ffffff; }
+.chip {
+  background: #f9fafb;
+  border: 1px solid #e5e7eb;
+  color: #111827;
+}
+h2 { color: #111827; }
+.footer { background: transparent; color: #6b7280; border-top: 1px solid #e5e7eb; }
+.location { color: #2563eb; }
